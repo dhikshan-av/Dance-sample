@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dance Class — Ancient Grace, Modern Soul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & BASE ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --blush:       #f7d6d0;
+  --rose:        #e8a5a0;
+  --dusty:       #c97b76;
+  --deep:        #8b4a47;
+  --petal:       #fdf0ee;
+  --ivory:       #faf6f4;
+  --gold:        #c9a97a;
+  --ink:         #2c1a18;
+  --muted:       #7a5a57;
+  --border:      rgba(201,123,118,0.18);
+  --shadow:      0 8px 48px rgba(139,74,71,0.12);
+  --f-display:   'Cormorant Garamond', serif;
+  --f-body:      'Jost', sans-serif;
+}
+
+body {
+  font-family: var(--f-body);
+  background: var(--ivory);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ─── CUSTOM SCROLLBAR ─────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--petal); }
+::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 10px; }
+
+/* ─── NAV ───────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 5vw;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  background: rgba(253,240,238,0.92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  height: 60px;
+  box-shadow: 0 4px 24px rgba(139,74,71,0.08);
+}
+.nav-logo {
+  font-family: var(--f-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--deep);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo span { font-style: italic; color: var(--dusty); }
+.nav-logo svg { width: 28px; height: 28px; }
+
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none;
+}
+.nav-links a {
+  font-family: var(--f-body);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--dusty);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--deep); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+.nav-cta {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  background: var(--deep);
+  color: var(--petal) !important;
+  border-radius: 40px;
+  transition: background 0.3s, transform 0.2s !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--dusty) !important; transform: translateY(-1px); }
+
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 1.5px;
+  background: var(--deep);
+  transition: all 0.3s ease;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed; top: 72px; left: 0; right: 0;
+  background: rgba(253,240,238,0.98);
+  backdrop-filter: blur(18px);
+  z-index: 999;
+  padding: 2rem 5vw 2.5rem;
+  border-bottom: 1px solid var(--border);
+  transform: translateY(-110%);
+  transition: transform 0.4s cubic-bezier(.77,0,.175,1);
+}
+.mobile-menu.open { transform: translateY(0); }
+.mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.mobile-menu a {
+  display: block; padding: 1rem 0;
+  font-size: 1.6rem;
+  font-family: var(--f-display);
+  font-style: italic;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--dusty); }
+
+/* ─── PAGE SYSTEM ───────────────────────────── */
+.page { display: none; padding-top: 72px; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ─── SECTION BASE ──────────────────────────── */
+section { padding: 6rem 5vw; }
+.section-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dusty);
+  font-weight: 400;
+  display: block; margin-bottom: 1rem;
+}
+.section-title {
+  font-family: var(--f-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+.section-title em { font-style: italic; color: var(--dusty); }
+.section-subtitle {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* ─── BUTTON ────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--f-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+.btn-primary {
+  padding: 16px 36px;
+  background: var(--deep);
+  color: var(--petal);
+  border-radius: 50px;
+}
+.btn-primary:hover {
+  background: var(--dusty);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(139,74,71,0.25);
+}
+.btn-outline {
+  padding: 15px 35px;
+  border: 1px solid var(--deep);
+  color: var(--deep);
+  background: transparent;
+  border-radius: 50px;
+}
+.btn-outline:hover {
+  background: var(--deep);
+  color: var(--petal);
+  transform: translateY(-2px);
+}
+
+/* ─── HERO ──────────────────────────────────── */
+.hero {
+  min-height: calc(100vh - 72px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  overflow: hidden;
+  padding: 0;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 6rem 5vw 6rem 7vw;
+  position: relative;
+}
+.hero-left::before {
+  content: '';
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: radial-gradient(ellipse at 20% 80%, rgba(232,165,160,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-ornament {
+  font-family: var(--f-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--dusty);
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-ornament::before {
+  content: '';
+  display: block; width: 40px; height: 1px;
+  background: var(--dusty);
+}
+
+.hero-headline {
+  font-family: var(--f-display);
+  font-size: clamp(3.2rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.08;
+  color: var(--ink);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.35s forwards;
+}
+.hero-headline em {
+  font-style: italic;
+  color: var(--dusty);
+  display: block;
+}
+
+.hero-body {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 420px;
+  margin-bottom: 3rem;
+  line-height: 1.9;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.5s forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 1.2rem; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.65s forwards;
+}
+
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 4rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s forwards;
+}
+.hero-stat-num {
+  font-family: var(--f-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--deep);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.hero-right {
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeIn 1.2s 0.3s forwards;
+}
+.hero-right::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to right, var(--ivory) 0%, transparent 30%),
+              linear-gradient(to top, var(--ivory) 0%, transparent 20%);
+}
+.hero-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: sepia(8%) saturate(110%);
+}
+.hero-img-placeholder {
+  width: 100%; height: 100%; min-height: 600px;
+  background: linear-gradient(135deg, var(--blush) 0%, var(--rose) 50%, var(--dusty) 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-img-placeholder::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.dancer-silhouette {
+  width: 280px; height: 420px;
+  position: relative; z-index: 2;
+}
+
+/* ─── FLOATING ELEMENTS ─────────────────────── */
+.float-badge {
+  position: absolute; z-index: 10;
+  background: rgba(250,246,244,0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 20px;
+  box-shadow: 0 8px 32px rgba(139,74,71,0.12);
+}
+.float-badge-1 { bottom: 18%; left: -30px; animation: floatY 3s ease-in-out infinite; }
+.float-badge-2 { top: 25%; right: 5%; animation: floatY 3.5s ease-in-out infinite 0.8s; }
+.float-badge-inner { display: flex; align-items: center; gap: 10px; }
+.float-badge-icon { font-size: 1.4rem; }
+.float-badge-text { font-size: 0.7rem; letter-spacing: 0.05em; color: var(--muted); }
+.float-badge-text strong { display: block; color: var(--deep); font-size: 0.85rem; font-family: var(--f-display); font-weight: 500; }
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── WHY CHOOSE US ─────────────────────────── */
+.why-section {
+  background: var(--petal);
+  position: relative;
+  overflow: hidden;
+}
+.why-section::before {
+  content: 'GRACE';
+  position: absolute; right: -2%; top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font-family: var(--f-display);
+  font-size: 10rem;
+  font-weight: 300;
+  color: rgba(232,165,160,0.12);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+}
+.why-card {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.why-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, var(--rose), var(--dusty));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.why-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.why-card:hover::before { transform: scaleX(1); }
+.why-icon {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, var(--blush), var(--rose));
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+.why-card h3 {
+  font-family: var(--f-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+}
+.why-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+
+/* ─── FEATURED CLASSES ──────────────────────── */
+.classes-section { background: var(--ivory); }
+.classes-header {
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: flex-end; margin-bottom: 3.5rem;
+  gap: 2rem;
+}
+.classes-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+}
+.class-card {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+.class-card:hover { transform: scale(1.02); }
+.class-card:hover .class-overlay { opacity: 1; }
+.class-card-img {
+  width: 100%; aspect-ratio: 3/4;
+  object-fit: cover;
+}
+.class-card-placeholder {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  position: relative;
+}
+.class-card:nth-child(1) .class-card-placeholder { aspect-ratio: 3/5; background: linear-gradient(160deg, #e8c4c0, #c97b76); }
+.class-card:nth-child(2) .class-card-placeholder { aspect-ratio: 3/4; background: linear-gradient(160deg, #f7d6d0, #e8a5a0); }
+.class-card:nth-child(3) .class-card-placeholder { aspect-ratio: 3/4; background: linear-gradient(160deg, #dba5a0, #b06560); }
+.class-card:nth-child(4) .class-card-placeholder { aspect-ratio: 3/4; background: linear-gradient(160deg, #f0c4be, #d08880); }
+.class-card:nth-child(5) .class-card-placeholder { aspect-ratio: 3/4; background: linear-gradient(160deg, #c8a0a0, #9a6060); }
+
+.class-card:nth-child(1) { grid-row: 1 / 3; }
+
+.class-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(44,26,24,0.75) 0%, transparent 55%);
+  opacity: 0.6;
+  transition: opacity 0.4s;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 1.8rem;
+}
+.class-name {
+  font-family: var(--f-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #fff;
+  font-style: italic;
+}
+.class-level {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-top: 4px;
+}
+
+/* ─── TESTIMONIAL ───────────────────────────── */
+.testimonial-section {
+  background: linear-gradient(135deg, var(--deep) 0%, #6b3533 100%);
+  position: relative; overflow: hidden;
+}
+.testimonial-section::before {
+  content: '"';
+  position: absolute; top: -4rem; left: 3vw;
+  font-family: var(--f-display);
+  font-size: 24rem;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+.testimonial-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 2.5rem;
+  backdrop-filter: blur(8px);
+  transition: background 0.3s;
+}
+.testimonial-card:hover { background: rgba(255,255,255,0.1); }
+.testimonial-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1.2rem; letter-spacing: 3px; }
+.testimonial-text {
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: 14px;
+}
+.testimonial-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blush), var(--rose));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+  color: var(--deep);
+  font-style: italic;
+  flex-shrink: 0;
+}
+.testimonial-name {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.85);
+}
+.testimonial-role {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+.testimonial-section .section-tag { color: var(--rose); }
+.testimonial-section .section-title { color: #fff; }
+
+/* ─── CTA BANNER ────────────────────────────── */
+.cta-section {
+  background: var(--petal);
+  text-align: center;
+  padding: 7rem 5vw;
+}
+.cta-section .section-title { max-width: 640px; margin: 0 auto 1rem; }
+.cta-section .section-subtitle { margin: 0 auto 3rem; text-align: center; max-width: 480px; }
+.cta-actions { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+
+/* ─── FOOTER ────────────────────────────────── */
+footer {
+  background: var(--ink);
+  padding: 5rem 5vw 2.5rem;
+  color: rgba(247,214,208,0.6);
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+.footer-brand .nav-logo { color: var(--blush); margin-bottom: 1rem; }
+.footer-brand p { font-size: 0.82rem; line-height: 1.8; color: rgba(247,214,208,0.45); font-weight: 300; max-width: 240px; }
+.footer-col h4 {
+  font-family: var(--f-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--blush);
+  font-style: italic;
+  margin-bottom: 1.4rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-col a {
+  font-size: 0.8rem;
+  color: rgba(247,214,208,0.45);
+  text-decoration: none;
+  transition: color 0.3s;
+  font-weight: 300;
+}
+.footer-col a:hover { color: var(--rose); }
+.footer-bottom {
+  border-top: 1px solid rgba(247,214,208,0.08);
+  padding-top: 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.75rem; color: rgba(247,214,208,0.3);
+}
+.footer-social { display: flex; gap: 1rem; }
+.footer-social a {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(247,214,208,0.12);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(247,214,208,0.4);
+  text-decoration: none;
+  font-size: 0.75rem;
+  transition: all 0.3s;
+}
+.footer-social a:hover { border-color: var(--rose); color: var(--rose); }
+
+/* ─── ABOUT PAGE ────────────────────────────── */
+.about-hero {
+  min-height: 48vh;
+  background: linear-gradient(135deg, var(--petal) 0%, var(--blush) 100%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 5rem 7vw;
+  position: relative; overflow: hidden;
+}
+.about-hero::after {
+  content: 'ABOUT';
+  position: absolute; right: 3%; bottom: -1rem;
+  font-family: var(--f-display);
+  font-size: 14vw;
+  font-weight: 300;
+  color: rgba(201,123,118,0.1);
+  pointer-events: none;
+}
+.about-hero-tag { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dusty); margin-bottom: 1rem; display: flex; align-items: center; gap: 12px; }
+.about-hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--dusty); }
+.about-hero h1 { font-family: var(--f-display); font-size: clamp(3rem, 6vw, 5rem); font-weight: 300; color: var(--ink); line-height: 1.1; }
+.about-hero h1 em { font-style: italic; color: var(--dusty); }
+
+.about-story {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6rem; align-items: center;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-img-main {
+  width: 100%; aspect-ratio: 4/5;
+  background: linear-gradient(145deg, var(--blush), var(--rose), var(--dusty));
+  border-radius: 24px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  overflow: hidden;
+}
+.about-img-accent {
+  position: absolute; bottom: -2rem; right: -2rem;
+  width: 55%; aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--petal), var(--blush));
+  border-radius: 20px;
+  border: 5px solid var(--ivory);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  box-shadow: var(--shadow);
+}
+.about-text .section-title { margin-bottom: 1.2rem; }
+.about-text p { font-size: 0.88rem; color: var(--muted); line-height: 1.9; font-weight: 300; margin-bottom: 1.2rem; }
+
+.mission-vision {
+  background: var(--petal);
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.mv-block {
+  padding: 5rem 6vw;
+  background: var(--petal);
+  position: relative; overflow: hidden;
+}
+.mv-block:first-child { background: var(--ivory); }
+.mv-block .section-tag { margin-bottom: 0.8rem; }
+.mv-block h3 { font-family: var(--f-display); font-size: 2.2rem; font-weight: 300; color: var(--ink); margin-bottom: 1.5rem; }
+.mv-block h3 em { font-style: italic; color: var(--dusty); }
+.mv-block p { font-size: 0.87rem; color: var(--muted); line-height: 1.9; font-weight: 300; max-width: 440px; }
+.mv-number {
+  position: absolute; bottom: 1.5rem; right: 2rem;
+  font-family: var(--f-display);
+  font-size: 7rem;
+  font-weight: 300;
+  color: rgba(201,123,118,0.08);
+  line-height: 1;
+}
+
+.approach-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+.approach-item {
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--ivory);
+  text-align: center;
+  transition: all 0.3s;
+}
+.approach-item:hover { background: var(--petal); border-color: var(--rose); transform: translateY(-4px); }
+.approach-num {
+  font-family: var(--f-display);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--rose);
+  font-style: italic;
+  line-height: 1;
+  margin-bottom: 0.8rem;
+}
+.approach-item h4 { font-family: var(--f-display); font-size: 1.1rem; font-weight: 400; color: var(--ink); margin-bottom: 0.5rem; }
+.approach-item p { font-size: 0.8rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+.trust-section { background: var(--petal); }
+.trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
+.trust-card {
+  background: var(--ivory);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  display: flex; gap: 1.2rem;
+  border: 1px solid var(--border);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.trust-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.trust-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
+.trust-card h4 { font-family: var(--f-display); font-size: 1.2rem; font-weight: 400; color: var(--ink); margin-bottom: 0.5rem; }
+.trust-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+
+/* ─── CONTACT PAGE ──────────────────────────── */
+.contact-layout {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 6rem; align-items: start;
+}
+.contact-info-block { position: sticky; top: 100px; }
+.contact-info-block .section-title { margin-bottom: 1rem; }
+.contact-info-block > p { font-size: 0.87rem; color: var(--muted); line-height: 1.9; font-weight: 300; margin-bottom: 3rem; }
+.contact-details { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3rem; }
+.contact-detail {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+}
+.contact-detail-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--blush), var(--rose));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.contact-detail-text span {
+  display: block; font-size: 0.7rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--dusty); margin-bottom: 3px;
+}
+.contact-detail-text p { font-size: 0.88rem; color: var(--ink); font-weight: 300; }
+
+.contact-form-wrap {
+  background: var(--petal);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 3.5rem;
+  position: relative; overflow: hidden;
+}
+.contact-form-wrap::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(to right, var(--rose), var(--dusty), var(--gold));
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.form-group { margin-bottom: 1.4rem; }
+.form-group label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dusty);
+  margin-bottom: 0.5rem;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 13px 18px;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: var(--f-body);
+  font-size: 0.88rem;
+  color: var(--ink);
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  resize: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(232,165,160,0.15);
+}
+.form-group textarea { min-height: 130px; }
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 2rem;
+}
+.form-success.show { display: block; }
+.form-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+.form-success h3 { font-family: var(--f-display); font-size: 1.8rem; font-weight: 300; color: var(--deep); font-style: italic; margin-bottom: 0.5rem; }
+.form-success p { font-size: 0.85rem; color: var(--muted); }
+
+/* ─── PROFILE PAGE ──────────────────────────── */
+.profile-hero {
+  background: linear-gradient(160deg, var(--petal) 0%, var(--blush) 60%, var(--rose) 100%);
+  padding: 6rem 7vw 4rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative; overflow: hidden;
+}
+.profile-hero::after {
+  content: 'PROFILE';
+  position: absolute; right: 2%; top: 50%; transform: translateY(-50%);
+  font-family: var(--f-display);
+  font-size: 10vw;
+  font-weight: 300;
+  color: rgba(201,123,118,0.1);
+  pointer-events: none;
+}
+.profile-avatar {
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blush), var(--dusty));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  border: 5px solid var(--ivory);
+  box-shadow: 0 20px 60px rgba(139,74,71,0.2);
+  flex-shrink: 0;
+  position: relative;
+}
+.profile-avatar-badge {
+  position: absolute; bottom: 8px; right: 8px;
+  width: 36px; height: 36px;
+  background: var(--deep);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  border: 3px solid var(--ivory);
+}
+.profile-name {
+  font-family: var(--f-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.profile-name em { font-style: italic; color: var(--dusty); }
+.profile-title {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.profile-chips { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.chip {
+  padding: 6px 16px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--deep);
+  backdrop-filter: blur(6px);
+}
+
+.profile-body { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; }
+.profile-main { }
+.profile-sidebar { }
+
+.profile-section { margin-bottom: 3.5rem; }
+.profile-section-title {
+  font-family: var(--f-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--ink);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 14px;
+}
+.profile-section-title::before {
+  content: '';
+  display: block; width: 24px; height: 2px;
+  background: var(--dusty);
+}
+.profile-bio { font-size: 0.88rem; color: var(--muted); line-height: 1.9; font-weight: 300; }
+.profile-bio p { margin-bottom: 1rem; }
+
+.exp-timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+.exp-item {
+  display: grid; grid-template-columns: 80px 1fr;
+  gap: 1.5rem; align-items: start;
+}
+.exp-year {
+  font-family: var(--f-display);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--dusty);
+  font-style: italic;
+  text-align: right;
+  padding-top: 3px;
+}
+.exp-content {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+.exp-content h4 { font-family: var(--f-display); font-size: 1.1rem; font-weight: 400; color: var(--ink); margin-bottom: 0.3rem; }
+.exp-content span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dusty); display: block; margin-bottom: 0.5rem; }
+.exp-content p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+.styles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.style-item {
+  padding: 1.2rem 1.5rem;
+  background: var(--petal);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.style-item:hover { background: var(--blush); border-color: var(--rose); }
+.style-item h5 { font-family: var(--f-display); font-size: 1rem; font-weight: 400; color: var(--ink); margin-bottom: 4px; font-style: italic; }
+.style-item span { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.06em; }
+
+.sidebar-card {
+  background: var(--petal);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+.sidebar-card h4 {
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--ink);
+  font-style: italic;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+.achievement-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+.achievement-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 0.82rem; color: var(--muted); font-weight: 300; line-height: 1.5;
+}
+.achievement-list li::before { content: '✦'; color: var(--dusty); font-size: 0.6rem; margin-top: 4px; flex-shrink: 0; }
+
+.stat-pills { display: flex; flex-direction: column; gap: 1rem; }
+.stat-pill {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.2rem;
+  background: var(--ivory);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.stat-pill-label { font-size: 0.75rem; color: var(--muted); font-weight: 300; }
+.stat-pill-value { font-family: var(--f-display); font-size: 1.4rem; font-weight: 300; color: var(--deep); font-style: italic; }
+
+/* ─── DIVIDER ───────────────────────────────── */
+.divider {
+  display: flex; align-items: center; gap: 2rem;
+  padding: 0 5vw; margin: 0;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+.divider-symbol {
+  font-family: var(--f-display);
+  font-size: 1.4rem;
+  color: var(--rose);
+  font-style: italic;
+}
+
+/* ─── ANIMATIONS ────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ─── RESPONSIVE ────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 5rem 5vw; min-height: 70vh; }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .classes-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .class-card:nth-child(1) { grid-row: auto; }
+  .testimonial-grid { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .about-story { grid-template-columns: 1fr; gap: 3rem; }
+  .about-img-wrap { max-width: 420px; }
+  .mission-vision { grid-template-columns: 1fr; }
+  .approach-grid { grid-template-columns: repeat(2, 1fr); }
+  .trust-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .contact-info-block { position: static; }
+  .profile-hero { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+  .profile-avatar { margin: 0 auto; }
+  .profile-chips { justify-content: center; }
+  .profile-hero::after { display: none; }
+  .profile-body { grid-template-columns: 1fr; gap: 0; }
+  .styles-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu { display: block; }
+  section { padding: 4rem 5vw; }
+  .why-grid { grid-template-columns: 1fr; }
+  .classes-grid { grid-template-columns: 1fr; }
+  .testimonial-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .classes-header { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .approach-grid { grid-template-columns: 1fr 1fr; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 2rem; }
+  .styles-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .footer-top { grid-template-columns: 1fr; }
+  .contact-form-wrap { padding: 2rem 1.5rem; }
+  .approach-grid { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
+  .btn { justify-content: center; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  .styles-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ──────────────────────────────────── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="showPage('home')">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 2C14 2 8 8 8 14C8 17.3 10.7 20 14 20C17.3 20 20 17.3 20 14C20 10.7 17.3 8 14 8" stroke="#c97b76" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M14 8C14 8 18 12 20 16C21.5 19 20 24 16 25" stroke="#e8a5a0" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="14" cy="4" r="2" fill="#c97b76" fill-opacity="0.5"/>
+    </svg>
+    Dance<span>Class</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a href="#" onclick="showPage('profile')" id="nav-profile">Instructor</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact" class="nav-cta">Enroll Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── MOBILE MENU ──────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#" onclick="showPage('home'); toggleMenu()">Home</a></li>
+    <li><a href="#" onclick="showPage('about'); toggleMenu()">About Us</a></li>
+    <li><a href="#" onclick="showPage('profile'); toggleMenu()">Instructor</a></li>
+    <li><a href="#" onclick="showPage('contact'); toggleMenu()">Contact & Enroll</a></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero" style="padding:0">
+    <div class="hero-left">
+      <div class="hero-ornament">Est. 2010 · Classical &amp; Contemporary</div>
+      <h1 class="hero-headline">
+        Where Ancient<br><em>Grace Meets</em><br>Modern Soul
+      </h1>
+      <p class="hero-body">
+        A sanctuary for dancers of all ages. We blend timeless classical traditions with vibrant contemporary styles — nurturing artistry, confidence, and joy in every step.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary" onclick="showPage('contact')">
+          Begin Your Journey
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#" class="btn btn-outline" onclick="showPage('about')">Our Story</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">14+</div>
+          <div class="hero-stat-label">Years of Excellence</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">800+</div>
+          <div class="hero-stat-label">Students Trained</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">12</div>
+          <div class="hero-stat-label">Dance Styles</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-placeholder">
+        <svg class="dancer-silhouette" viewBox="0 0 280 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Elegant dancer SVG silhouette -->
+          <ellipse cx="140" cy="55" rx="28" ry="28" fill="rgba(255,255,255,0.25)"/>
+          <!-- Body -->
+          <path d="M140 83 C140 83 125 110 122 135 C119 160 128 175 140 185 C152 175 161 160 158 135 C155 110 140 83 140 83Z" fill="rgba(255,255,255,0.2)"/>
+          <!-- Left arm raised -->
+          <path d="M125 100 C110 85 90 72 75 58 C68 52 64 44 68 40 C72 36 80 42 85 50 C95 64 108 78 122 95" stroke="rgba(255,255,255,0.35)" stroke-width="14" stroke-linecap="round"/>
+          <!-- Right arm extended -->
+          <path d="M155 105 C168 92 188 82 205 75 C212 72 218 75 216 80 C214 85 206 86 198 88 C185 92 170 100 158 112" stroke="rgba(255,255,255,0.35)" stroke-width="14" stroke-linecap="round"/>
+          <!-- Skirt / legs flowing -->
+          <path d="M125 185 C118 210 108 240 95 268 C85 290 75 308 72 325" stroke="rgba(255,255,255,0.25)" stroke-width="18" stroke-linecap="round"/>
+          <path d="M155 185 C160 210 165 240 170 268 C175 292 182 315 195 342" stroke="rgba(255,255,255,0.25)" stroke-width="16" stroke-linecap="round"/>
+          <!-- Skirt flow -->
+          <path d="M125 190 C115 215 100 245 85 275 C75 298 68 320 70 345 C72 360 82 368 90 360 C100 350 108 328 115 305 C125 278 135 248 140 220" fill="rgba(255,255,255,0.1)"/>
+          <path d="M155 190 C162 215 172 245 185 272 C195 295 205 318 205 342 C205 358 196 366 188 360 C178 352 172 330 168 307 C161 280 151 250 146 222" fill="rgba(255,255,255,0.08)"/>
+          <!-- Decorative sparkles -->
+          <circle cx="75" cy="58" r="4" fill="rgba(255,255,255,0.5)"/>
+          <circle cx="72" cy="325" r="3" fill="rgba(255,255,255,0.4)"/>
+          <circle cx="195" cy="342" r="3" fill="rgba(255,255,255,0.4)"/>
+          <path d="M68 40 L64 36 M68 40 L72 36 M68 40 L64 44" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <!-- Floating badges -->
+      <div class="float-badge float-badge-1">
+        <div class="float-badge-inner">
+          <span class="float-badge-icon">🏆</span>
+          <div class="float-badge-text">
+            <strong>Award Winning</strong>
+            National Dance Federation
+          </div>
+        </div>
+      </div>
+      <div class="float-badge float-badge-2">
+        <div class="float-badge-inner">
+          <span class="float-badge-icon">⭐</span>
+          <div class="float-badge-text">
+            <strong>4.9 / 5.0</strong>
+            Parent Satisfaction
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-section">
+    <div style="max-width:1300px;margin:0 auto;">
+      <span class="section-tag reveal">Our Promise</span>
+      <h2 class="section-title reveal reveal-delay-1">Why Families Choose <em>Dance Class</em></h2>
+      <p class="section-subtitle reveal reveal-delay-2">We believe every child carries an inner dancer. Our role is simply to help that dancer find the light.</p>
+      <div class="why-grid">
+        <div class="why-card reveal reveal-delay-1">
+          <div class="why-icon">🎭</div>
+          <h3>Classical Roots</h3>
+          <p>Our curriculum is grounded in classical traditions — Bharatanatyam, Ballet, and folk forms — ensuring students build a rich, authentic foundation that lasts a lifetime.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-icon">✨</div>
+          <h3>Expert Faculty</h3>
+          <p>Every instructor holds formal training from prestigious dance institutions with decades of performance and teaching experience across multiple styles and age groups.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <div class="why-icon">🌸</div>
+          <h3>Nurturing Environment</h3>
+          <p>We cultivate a warm, inclusive space where students feel safe to explore, make mistakes, and grow — artistically and personally — at their own beautiful pace.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-icon">📱</div>
+          <h3>Online Flexibility</h3>
+          <p>Learn from anywhere. Our live online sessions with recorded replays mean students never miss a class, whether they are across the city or across the globe.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <div class="why-icon">🎖️</div>
+          <h3>Performance & Exams</h3>
+          <p>Regular recitals, grade examinations, and competitions give students goals to work toward and memorable milestones to celebrate with family and friends.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-4">
+          <div class="why-icon">👨‍👩‍👧</div>
+          <h3>Family Partnership</h3>
+          <p>We keep parents informed and involved with monthly progress reports, family viewing sessions, and an open-door communication policy with every instructor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Classes -->
+  <section class="classes-section">
+    <div style="max-width:1300px;margin:0 auto;">
+      <div class="classes-header">
+        <div>
+          <span class="section-tag reveal">Explore</span>
+          <h2 class="section-title reveal reveal-delay-1">Our <em>Dance Forms</em></h2>
+          <p class="section-subtitle reveal reveal-delay-2">From the celestial gestures of classical India to the electric energy of contemporary movement.</p>
+        </div>
+        <a href="#" class="btn btn-outline reveal" onclick="showPage('about')">View All</a>
+      </div>
+      <div class="classes-grid">
+        <div class="class-card reveal">
+          <div class="class-card-placeholder">💃</div>
+          <div class="class-overlay">
+            <div class="class-name">Bharatanatyam</div>
+            <div class="class-level">Classical · All Levels</div>
+          </div>
+        </div>
+        <div class="class-card reveal reveal-delay-1">
+          <div class="class-card-placeholder">🩰</div>
+          <div class="class-overlay">
+            <div class="class-name">Ballet</div>
+            <div class="class-level">Classical · Beginner – Advanced</div>
+          </div>
+        </div>
+        <div class="class-card reveal reveal-delay-2">
+          <div class="class-card-placeholder">🎶</div>
+          <div class="class-overlay">
+            <div class="class-name">Contemporary</div>
+            <div class="class-level">Modern · Open Level</div>
+          </div>
+        </div>
+        <div class="class-card reveal reveal-delay-3">
+          <div class="class-card-placeholder">🌺</div>
+          <div class="class-overlay">
+            <div class="class-name">Folk & Kathak</div>
+            <div class="class-level">Classical Folk · All Ages</div>
+          </div>
+        </div>
+        <div class="class-card reveal reveal-delay-4">
+          <div class="class-card-placeholder">🎵</div>
+          <div class="class-overlay">
+            <div class="class-name">Bollywood Fusion</div>
+            <div class="class-level">Fusion · Beginner Friendly</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonial-section">
+    <div style="max-width:1300px;margin:0 auto;">
+      <span class="section-tag reveal">Voices</span>
+      <h2 class="section-title reveal reveal-delay-1">What <em>Families Say</em></h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"My daughter blossomed here. The instructors treat every child as an individual artist, not just a student in a class. The patience and expertise are simply unmatched."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">P</div>
+            <div>
+              <div class="testimonial-name">Priya Sharma</div>
+              <div class="testimonial-role">Parent · 3 years enrolled</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I joined as a complete beginner at 28. The structured curriculum and supportive community made me fall in love with Bharatanatyam. I now perform at local events!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div>
+              <div class="testimonial-name">Ananya Verma</div>
+              <div class="testimonial-role">Adult Student · 2 years</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The online classes are as good as in-person, if not better. The recordings let my son revisit lessons, and the teachers are incredibly responsive. Worth every rupee."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">R</div>
+            <div>
+              <div class="testimonial-name">Rahul Mehta</div>
+              <div class="testimonial-role">Parent · Online Student</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <span class="section-tag reveal" style="display:block;text-align:center;">Start Today</span>
+    <h2 class="section-title reveal reveal-delay-1">Ready to Take Your <em>First Step?</em></h2>
+    <p class="section-subtitle reveal reveal-delay-2">Join hundreds of students discovering the joy, discipline, and beauty of dance. Your journey begins with a single conversation.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <a href="#" class="btn btn-primary" onclick="showPage('contact')">
+        Enroll Now
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#" class="btn btn-outline" onclick="showPage('profile')">Meet the Instructor</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div style="max-width:1300px;margin:0 auto;">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" onclick="showPage('home')">Dance<span>Class</span></a>
+          <p>A sanctuary where classical traditions and modern artistry meet. Nurturing dancers since 2010, online and in-studio.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About Us</a></li>
+            <li><a href="#" onclick="showPage('profile')">Our Instructor</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Dance Styles</h4>
+          <ul>
+            <li><a href="#">Bharatanatyam</a></li>
+            <li><a href="#">Ballet</a></li>
+            <li><a href="#">Contemporary</a></li>
+            <li><a href="#">Kathak &amp; Folk</a></li>
+            <li><a href="#">Bollywood Fusion</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@danceclass.com">hello@danceclass.com</a></li>
+            <li><a href="tel:+911234567890">+91 123 456 7890</a></li>
+            <li><a href="#">Mon–Sat, 9am–7pm</a></li>
+            <li><a href="#">Online · India</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Dance Class Academy. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-home -->
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+
+  <div class="about-hero">
+    <div class="about-hero-tag">Our Story</div>
+    <h1>Where Every Step Tells <em>a Story</em></h1>
+  </div>
+
+  <!-- Story Section -->
+  <section style="background:var(--ivory)">
+    <div style="max-width:1300px;margin:0 auto;">
+      <div class="about-story">
+        <div class="about-img-wrap reveal">
+          <div class="about-img-main">🎭</div>
+          <div class="about-img-accent">🌸</div>
+        </div>
+        <div class="about-text">
+          <span class="section-tag">Founded 2010</span>
+          <h2 class="section-title reveal">The <em>Dance Class</em> Story</h2>
+          <p class="reveal reveal-delay-1">Dance Class Academy was born from a simple, profound belief: that dance is not just art — it is language, prayer, medicine, and memory. Founded in 2010 by Priyanka Rao, a Bharatanatyam dancer with two decades of performance experience, the academy began as a small studio with eight students and a dream.</p>
+          <p class="reveal reveal-delay-2">Today, we serve hundreds of students across India and internationally through our thoughtfully designed online programme. We hold the classical tradition sacred while embracing the evolution of contemporary forms — because the greatest dancers are those rooted in the past and open to the future.</p>
+          <p class="reveal reveal-delay-3">We have seen shy children become confident performers, adults rediscover joy through movement, and families bond over the shared beauty of dance. Every student who walks through our doors — or logs on from their living room — becomes part of our extended family.</p>
+          <a href="#" class="btn btn-primary reveal reveal-delay-4" onclick="showPage('contact')">Join Our Family</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <div class="mission-vision">
+    <div class="mv-block">
+      <span class="section-tag">Our Purpose</span>
+      <h3>Our <em>Mission</em></h3>
+      <p>To provide exceptional dance education that cultivates discipline, artistry, and confidence — making the transformative power of classical and contemporary dance accessible to every student, regardless of age, background, or location.</p>
+      <p style="margin-top:1rem;">We are committed to preserving the integrity of ancient dance forms while meeting modern students where they are, with flexible, technology-forward teaching methods that never compromise on quality.</p>
+      <div class="mv-number">01</div>
+    </div>
+    <div class="mv-block">
+      <span class="section-tag">Our Dream</span>
+      <h3>Our <em>Vision</em></h3>
+      <p>A world where every child knows the feeling of moving with intention, where classical arts thrive alongside contemporary forms, and where no geography or circumstance prevents a student from discovering their inner dancer.</p>
+      <p style="margin-top:1rem;">We aspire to be the most trusted name in online dance education — known not for numbers, but for the quality of transformation we inspire in every single student we have the privilege of teaching.</p>
+      <div class="mv-number">02</div>
+    </div>
+  </div>
+
+  <!-- Teaching Approach -->
+  <section style="background:var(--ivory)">
+    <div style="max-width:1300px;margin:0 auto;">
+      <span class="section-tag reveal">Methodology</span>
+      <h2 class="section-title reveal reveal-delay-1">Our <em>Teaching Approach</em></h2>
+      <p class="section-subtitle reveal reveal-delay-2">We believe great teaching is both science and art — structured enough to build mastery, fluid enough to honour each student's unique journey.</p>
+      <div class="approach-grid">
+        <div class="approach-item reveal reveal-delay-1">
+          <div class="approach-num">01</div>
+          <h4>Assess & Understand</h4>
+          <p>Every student journey begins with an assessment to understand their current level, goals, physical capabilities, and learning style.</p>
+        </div>
+        <div class="approach-item reveal reveal-delay-2">
+          <div class="approach-num">02</div>
+          <h4>Foundation First</h4>
+          <p>We build unshakeable technique before advancing. Classical posture, rhythm, and mudras are mastered before complexity is introduced.</p>
+        </div>
+        <div class="approach-item reveal reveal-delay-3">
+          <div class="approach-num">03</div>
+          <h4>Creative Expression</h4>
+          <p>Technical mastery is the vessel; expression is the soul. We nurture each student's unique artistic voice throughout their training.</p>
+        </div>
+        <div class="approach-item reveal reveal-delay-4">
+          <div class="approach-num">04</div>
+          <h4>Celebrate Progress</h4>
+          <p>Regular performances, grade examinations, and recognition ceremonies keep students motivated and families engaged in the journey.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Parents Trust Us -->
+  <section class="trust-section">
+    <div style="max-width:1300px;margin:0 auto;">
+      <span class="section-tag reveal">For Families</span>
+      <h2 class="section-title reveal reveal-delay-1">Why Parents <em>Trust Us</em></h2>
+      <p class="section-subtitle reveal reveal-delay-2">We understand that enrolling your child in an online dance class requires enormous trust. Here is how we honour that trust every single day.</p>
+      <div class="trust-grid">
+        <div class="trust-card reveal reveal-delay-1">
+          <div class="trust-icon">🔒</div>
+          <div>
+            <h4>Safe Online Environment</h4>
+            <p>All sessions are conducted in a secure, moderated environment. Parents are always welcome to observe classes and receive session recordings.</p>
+          </div>
+        </div>
+        <div class="trust-card reveal reveal-delay-2">
+          <div class="trust-icon">📊</div>
+          <div>
+            <h4>Transparent Progress Reports</h4>
+            <p>Monthly written progress reports, video highlights, and one-on-one parent-teacher discussions keep you informed at every stage.</p>
+          </div>
+        </div>
+        <div class="trust-card reveal reveal-delay-3">
+          <div class="trust-icon">🎓</div>
+          <div>
+            <h4>Certified Instructors</h4>
+            <p>Every teacher holds formal qualifications from accredited dance institutions and undergoes regular professional development training.</p>
+          </div>
+        </div>
+        <div class="trust-card reveal reveal-delay-1">
+          <div class="trust-icon">💬</div>
+          <div>
+            <h4>Open Communication</h4>
+            <p>A dedicated parent portal, WhatsApp group, and direct instructor access ensure your questions are always answered within 24 hours.</p>
+          </div>
+        </div>
+        <div class="trust-card reveal reveal-delay-2">
+          <div class="trust-icon">🏅</div>
+          <div>
+            <h4>Recognized Certifications</h4>
+            <p>Our graded examinations are recognized by the National Dance Academy Board, giving students valuable credentials for their portfolios.</p>
+          </div>
+        </div>
+        <div class="trust-card reveal reveal-delay-3">
+          <div class="trust-icon">❤️</div>
+          <div>
+            <h4>Emotional Wellbeing First</h4>
+            <p>We never push or pressure students. Our ethos is that a happy dancer is a great dancer — wellbeing always comes before achievement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <span class="section-tag" style="display:block;text-align:center;">Begin Today</span>
+    <h2 class="section-title">Discover What <em>Dance Can Do</em> for You</h2>
+    <p class="section-subtitle">Whether you are a parent exploring options for your child or an adult rekindling a passion, we would love to speak with you.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn btn-primary" onclick="showPage('contact')">Get in Touch</a>
+      <a href="#" class="btn btn-outline" onclick="showPage('profile')">Meet the Instructor</a>
+    </div>
+  </section>
+
+  <!-- Footer (reuse) -->
+  <footer>
+    <div style="max-width:1300px;margin:0 auto;">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" onclick="showPage('home')">Dance<span>Class</span></a>
+          <p>A sanctuary where classical traditions and modern artistry meet. Nurturing dancers since 2010.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About Us</a></li>
+            <li><a href="#" onclick="showPage('profile')">Our Instructor</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Dance Styles</h4>
+          <ul>
+            <li><a href="#">Bharatanatyam</a></li>
+            <li><a href="#">Ballet</a></li>
+            <li><a href="#">Contemporary</a></li>
+            <li><a href="#">Kathak &amp; Folk</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@danceclass.com">hello@danceclass.com</a></li>
+            <li><a href="tel:+911234567890">+91 123 456 7890</a></li>
+            <li><a href="#">Mon–Sat, 9am–7pm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Dance Class Academy. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-about -->
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+
+  <section style="background:var(--petal);padding:5rem 7vw 3rem;">
+    <span class="section-tag">Reach Out</span>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,5vw,4rem);">Let's Begin Your <em>Journey Together</em></h1>
+    <p class="section-subtitle">Whether you have questions, want to enroll, or simply wish to say hello — our doors and inboxes are always open.</p>
+  </section>
+
+  <section style="background:var(--ivory)">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="contact-layout">
+        <div class="contact-info-block">
+          <span class="section-tag reveal">Get in Touch</span>
+          <h2 class="section-title reveal reveal-delay-1" style="font-size:2.4rem;">We'd Love to <em>Hear From You</em></h2>
+          <p class="reveal reveal-delay-2">Whether you are a prospective student, a curious parent, or a returning dancer — every message receives a warm, personal response within 24 hours.</p>
+          <div class="contact-details reveal reveal-delay-3">
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📍</div>
+              <div class="contact-detail-text">
+                <span>Location</span>
+                <p>Online Academy · India-based<br>Serving students worldwide</p>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📧</div>
+              <div class="contact-detail-text">
+                <span>Email</span>
+                <p>hello@danceclass.com<br>admissions@danceclass.com</p>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📞</div>
+              <div class="contact-detail-text">
+                <span>Phone / WhatsApp</span>
+                <p>+91 123 456 7890<br>Mon–Sat, 9:00 am – 7:00 pm IST</p>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">⏰</div>
+              <div class="contact-detail-text">
+                <span>Class Timings</span>
+                <p>Morning: 7am – 10am<br>Evening: 5pm – 8pm IST</p>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="#" class="btn btn-primary">WhatsApp Us</a>
+            <a href="#" class="btn btn-outline">View Schedule</a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal reveal-delay-2">
+          <h3 style="font-family:var(--f-display);font-size:1.8rem;font-weight:400;color:var(--ink);font-style:italic;margin-bottom:0.5rem;">Send Us a Message</h3>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:2rem;font-weight:300;">Fill in the form below and we will respond personally, usually within a few hours.</p>
+
+          <div id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Your first name" id="firstName">
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Your last name" id="lastName">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="your@email.com" id="email">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+91 000 000 0000" id="phone">
+            </div>
+            <div class="form-group">
+              <label>Interested In</label>
+              <select id="interest">
+                <option value="" disabled selected>Select a dance style…</option>
+                <option>Bharatanatyam</option>
+                <option>Ballet</option>
+                <option>Contemporary</option>
+                <option>Kathak</option>
+                <option>Folk Dance</option>
+                <option>Bollywood Fusion</option>
+                <option>Not sure yet — help me choose!</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Your Message</label>
+              <textarea id="message" placeholder="Tell us about yourself, your experience level, goals, or any questions you have…"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="submitForm()" style="width:100%;justify-content:center;padding:18px;">
+              Send Message
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l12-6-5 6 5 6-12-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="form-success" id="formSuccess">
+            <div class="form-success-icon">🌸</div>
+            <h3>Your message is on its way!</h3>
+            <p>Thank you for reaching out to Dance Class Academy. We will respond to you personally within 24 hours. We cannot wait to welcome you to our dance family!</p>
+            <button class="btn btn-outline" onclick="resetForm()" style="margin-top:1.5rem;">Send Another Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ strip -->
+  <section style="background:var(--petal)">
+    <div style="max-width:900px;margin:0 auto;text-align:center;">
+      <span class="section-tag reveal" style="display:block;">Quick Answers</span>
+      <h2 class="section-title reveal reveal-delay-1" style="margin:0 auto 3rem;">Frequently <em>Asked Questions</em></h2>
+      <div style="display:grid;gap:1rem;text-align:left;" id="faqList">
+        <!-- FAQs injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div style="max-width:1300px;margin:0 auto;">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" onclick="showPage('home')">Dance<span>Class</span></a>
+          <p>A sanctuary where classical traditions and modern artistry meet. Nurturing dancers since 2010.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About Us</a></li>
+            <li><a href="#" onclick="showPage('profile')">Our Instructor</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Dance Styles</h4>
+          <ul>
+            <li><a href="#">Bharatanatyam</a></li>
+            <li><a href="#">Ballet</a></li>
+            <li><a href="#">Contemporary</a></li>
+            <li><a href="#">Kathak &amp; Folk</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@danceclass.com">hello@danceclass.com</a></li>
+            <li><a href="tel:+911234567890">+91 123 456 7890</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Dance Class Academy. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-contact -->
+
+<!-- ═══════════════════════════════════════════════
+     PROFILE PAGE
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-profile">
+
+  <div class="profile-hero">
+    <div class="profile-avatar">
+      🌸
+      <div class="profile-avatar-badge">✦</div>
+    </div>
+    <div>
+      <div class="profile-title">Lead Dance Instructor & Founder</div>
+      <h1 class="profile-name">Priyanka <em>Rao</em></h1>
+      <div class="profile-chips">
+        <span class="chip">Bharatanatyam</span>
+        <span class="chip">Contemporary</span>
+        <span class="chip">Kathak</span>
+        <span class="chip">Ballet</span>
+        <span class="chip">Choreography</span>
+        <span class="chip">25+ Years Experience</span>
+      </div>
+    </div>
+  </div>
+
+  <section style="background:var(--ivory)">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="profile-body">
+        <div class="profile-main">
+
+          <div class="profile-section reveal">
+            <h3 class="profile-section-title">About Priyanka</h3>
+            <div class="profile-bio">
+              <p>Priyanka Rao is a celebrated classical dancer, choreographer, and educator with over twenty-five years of dedicated practice in Bharatanatyam and a deep fluency in contemporary, Kathak, and folk traditions. Born and raised in Chennai, she began her training at the age of five under the legendary Guru Smt. Lata Devi, completing her formal Arangetram at fourteen to widespread acclaim.</p>
+              <p>She pursued advanced studies at the prestigious Kalakshetra Foundation in Chennai before spending several years training in classical ballet and contemporary dance in London, where she developed her signature fusion approach — a seamless dialogue between Eastern classical and Western contemporary movement vocabularies.</p>
+              <p>Priyanka has performed on stages across India, the United Kingdom, the United States, and Southeast Asia. She has been the recipient of multiple national awards for classical dance excellence and has choreographed for cultural institutions, film productions, and large-scale public performances.</p>
+              <p>In 2010, she founded Dance Class Academy with a mission to make exceptional dance education accessible to every student. She teaches personally, refusing to delegate her students' foundational training, believing that true mastery is transmitted only through direct, attentive relationship between teacher and student.</p>
+            </div>
+          </div>
+
+          <div class="profile-section reveal">
+            <h3 class="profile-section-title">Journey & Experience</h3>
+            <div class="exp-timeline">
+              <div class="exp-item">
+                <div class="exp-year">2024</div>
+                <div class="exp-content">
+                  <h4>Dance Class Academy — Lead Instructor</h4>
+                  <span>Online & Studio · Ongoing</span>
+                  <p>Teaching Bharatanatyam, Contemporary, Kathak, and Ballet to 150+ active students across 12 countries, online and in-studio.</p>
+                </div>
+              </div>
+              <div class="exp-item">
+                <div class="exp-year">2018</div>
+                <div class="exp-content">
+                  <h4>National Dance Festival — Guest Choreographer</h4>
+                  <span>New Delhi · 2018–2022</span>
+                  <p>Choreographed the opening ceremony performance for India's largest classical dance festival, featuring an ensemble of 80 performers.</p>
+                </div>
+              </div>
+              <div class="exp-item">
+                <div class="exp-year">2012</div>
+                <div class="exp-content">
+                  <h4>Royal Academy of Dance — Advanced Study</h4>
+                  <span>London, UK</span>
+                  <p>Completed advanced training in classical ballet pedagogy and contemporary dance methodology, earning distinction in the RAD teaching programme.</p>
+                </div>
+              </div>
+              <div class="exp-item">
+                <div class="exp-year">2005</div>
+                <div class="exp-content">
+                  <h4>Kalakshetra Foundation — Senior Artist</h4>
+                  <span>Chennai, India · 2005–2012</span>
+                  <p>Resident artist and junior faculty member at one of India's most prestigious classical dance institutions. Performed in over 60 productions internationally.</p>
+                </div>
+              </div>
+              <div class="exp-item">
+                <div class="exp-year">1998</div>
+                <div class="exp-content">
+                  <h4>Arangetram — Solo Debut</h4>
+                  <span>Music Academy, Chennai</span>
+                  <p>Delivered a critically acclaimed solo Bharatanatyam debut performance at the Music Academy, Chennai, at age fourteen.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-section reveal">
+            <h3 class="profile-section-title">Dance Styles Taught</h3>
+            <div class="styles-grid">
+              <div class="style-item">
+                <h5>Bharatanatyam</h5>
+                <span>Classical Indian · All levels</span>
+              </div>
+              <div class="style-item">
+                <h5>Kathak</h5>
+                <span>North Indian Classical</span>
+              </div>
+              <div class="style-item">
+                <h5>Contemporary</h5>
+                <span>Modern Movement · Open level</span>
+              </div>
+              <div class="style-item">
+                <h5>Classical Ballet</h5>
+                <span>Beginner – Intermediate</span>
+              </div>
+              <div class="style-item">
+                <h5>Folk &amp; Kuchipudi</h5>
+                <span>Regional Classical Forms</span>
+              </div>
+              <div class="style-item">
+                <h5>Bollywood Fusion</h5>
+                <span>Film + Classical Blend</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="profile-sidebar">
+
+          <div class="sidebar-card reveal">
+            <h4>At a Glance</h4>
+            <div class="stat-pills">
+              <div class="stat-pill">
+                <span class="stat-pill-label">Years Teaching</span>
+                <span class="stat-pill-value">25+</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-pill-label">Students Trained</span>
+                <span class="stat-pill-value">800+</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-pill-label">Performances</span>
+                <span class="stat-pill-value">60+</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-pill-label">Countries Reached</span>
+                <span class="stat-pill-value">12</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-pill-label">Dance Styles</span>
+                <span class="stat-pill-value">6</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-card reveal reveal-delay-1">
+            <h4>Awards & Recognition</h4>
+            <ul class="achievement-list">
+              <li>National Sangeet Natak Akademi Young Artist Award, 2008</li>
+              <li>Best Choreography, India International Dance Festival, 2016</li>
+              <li>Cultural Excellence Award, Ministry of Culture, 2019</li>
+              <li>Featured in "India's 50 Most Inspiring Educators," 2021</li>
+              <li>Lifetime Achievement Nomination, Chennai Music Academy, 2023</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card reveal reveal-delay-2">
+            <h4>Student Achievements</h4>
+            <ul class="achievement-list">
+              <li>15 students completed successful Arangetrams under guidance</li>
+              <li>23 students placed in national youth dance competitions</li>
+              <li>8 students admitted to professional dance academies internationally</li>
+              <li>3 students turned professional performers and choreographers</li>
+              <li>100% grade examination pass rate (2018–2024)</li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card reveal reveal-delay-3" style="background:linear-gradient(135deg,var(--blush),var(--rose));border:none;">
+            <h4 style="color:var(--deep);border-color:rgba(139,74,71,0.2);">Book a Class with Priyanka</h4>
+            <p style="font-size:0.82rem;color:var(--deep);font-weight:300;margin-bottom:1.5rem;line-height:1.7;">Spaces in Priyanka's personal classes are limited. Reach out now to enquire about availability.</p>
+            <a href="#" class="btn btn-primary" onclick="showPage('contact')" style="width:100%;justify-content:center;">Enquire Now</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div style="max-width:1300px;margin:0 auto;">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" onclick="showPage('home')">Dance<span>Class</span></a>
+          <p>A sanctuary where classical traditions and modern artistry meet. Nurturing dancers since 2010.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About Us</a></li>
+            <li><a href="#" onclick="showPage('profile')">Our Instructor</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Dance Styles</h4>
+          <ul>
+            <li><a href="#">Bharatanatyam</a></li>
+            <li><a href="#">Ballet</a></li>
+            <li><a href="#">Contemporary</a></li>
+            <li><a href="#">Kathak &amp; Folk</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@danceclass.com">hello@danceclass.com</a></li>
+            <li><a href="tel:+911234567890">+91 123 456 7890</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Dance Class Academy. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-profile -->
+
+<!-- ── JAVASCRIPT ──────────────────────────────── -->
+<script>
+// ─── PAGE NAVIGATION ─────────────────────────────
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(initReveal, 100);
+}
+
+// ─── STICKY NAV ──────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ─── MOBILE MENU ─────────────────────────────────
+function toggleMenu() {
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  ham.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+
+// ─── SCROLL REVEAL ───────────────────────────────
+function initReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.page.active .reveal').forEach(el => {
+    el.classList.remove('visible');
+    observer.observe(el);
+  });
+}
+
+// ─── CONTACT FORM ────────────────────────────────
+function submitForm() {
+  const name = document.getElementById('firstName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if (!name || !email || !message) {
+    const inputs = [
+      { id: 'firstName', val: name },
+      { id: 'email', val: email },
+      { id: 'message', val: message }
+    ];
+    inputs.forEach(({ id, val }) => {
+      const el = document.getElementById(id);
+      if (!val) {
+        el.style.borderColor = '#c97b76';
+        el.style.boxShadow = '0 0 0 3px rgba(201,123,118,0.15)';
+        setTimeout(() => {
+          el.style.borderColor = '';
+          el.style.boxShadow = '';
+        }, 2000);
+      }
+    });
+    return;
+  }
+
+  document.getElementById('contactForm').style.display = 'none';
+  const success = document.getElementById('formSuccess');
+  success.classList.add('show');
+}
+
+function resetForm() {
+  ['firstName','lastName','email','phone','interest','message'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('contactForm').style.display = 'block';
+  document.getElementById('formSuccess').classList.remove('show');
+}
+
+// ─── FAQ ─────────────────────────────────────────
+const faqs = [
+  {
+    q: "Do I need any prior dance experience to enroll?",
+    a: "Not at all! We welcome complete beginners of all ages. Our curriculum is designed to nurture students from their very first step, building confidence and skill progressively."
+  },
+  {
+    q: "How do online classes work?",
+    a: "Classes are conducted live via Zoom in small groups (max 8 students) or one-to-one. All sessions are recorded and shared with enrolled students for practice replay."
+  },
+  {
+    q: "What age groups do you teach?",
+    a: "We teach students from age 4 to adult. We have dedicated batches for young children (4–7), juniors (8–13), teens (14–17), and adults (18+)."
+  },
+  {
+    q: "What equipment or space do I need at home?",
+    a: "A clear floor space of approximately 6×6 feet, a device with a working camera and microphone, and a stable internet connection. No special equipment is required to begin."
+  },
+  {
+    q: "Do you offer trial classes?",
+    a: "Yes! We offer one complimentary trial class for all new students. Simply fill in the contact form or WhatsApp us to schedule yours."
+  }
+];
+
+function buildFAQ() {
+  const container = document.getElementById('faqList');
+  if (!container) return;
+  container.innerHTML = faqs.map((faq, i) => `
+    <div style="background:var(--ivory);border:1px solid var(--border);border-radius:16px;overflow:hidden;">
+      <button onclick="toggleFAQ(${i})" style="width:100%;text-align:left;padding:1.4rem 1.8rem;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;" aria-expanded="false" id="faq-btn-${i}">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--ink);">${faq.q}</span>
+        <span id="faq-icon-${i}" style="color:var(--dusty);font-size:1.2rem;flex-shrink:0;transition:transform 0.3s;">+</span>
+      </button>
+      <div id="faq-body-${i}" style="max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;">
+        <p style="padding:0 1.8rem 1.4rem;font-size:0.86rem;color:var(--muted);line-height:1.8;font-weight:300;">${faq.a}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(i) {
+  const body = document.getElementById(`faq-body-${i}`);
+  const icon = document.getElementById(`faq-icon-${i}`);
+  const isOpen = body.style.maxHeight !== '0px' && body.style.maxHeight !== '';
+  // Close all
+  faqs.forEach((_, j) => {
+    document.getElementById(`faq-body-${j}`).style.maxHeight = '0px';
+    document.getElementById(`faq-icon-${j}`).textContent = '+';
+    document.getElementById(`faq-icon-${j}`).style.transform = 'rotate(0deg)';
+  });
+  if (!isOpen) {
+    body.style.maxHeight = '200px';
+    icon.textContent = '−';
+    icon.style.transform = 'rotate(0deg)';
+  }
+}
+
+// ─── INIT ────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initReveal();
+  buildFAQ();
+});
+</script>
+</body>
+</html>
